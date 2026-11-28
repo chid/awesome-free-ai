@@ -9,6 +9,62 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-11-28] — Weekly local refresh: three frontier open-weight MoEs, a Qwen3.8 drift fix
+
+This refresh added 3 tools (93 → 96) and fixed one drifted row. Verified the
+README's local/paid/free counts against the actual CSV row counts via
+`python3 update.py`'s audit (72 free, 28 paid, 96 local).
+
+### Added
+- **Muse Glimmer** (Meta) — Open Weights (LLM). Meta Superintelligence Labs'
+  first open-weight model since Llama 4: a 30B dense multimodal
+  (text+image in, text out) agentic model distilled from Muse Spark, 128k
+  context, runs on a single 24GB consumer GPU at 4-bit. Apache-2.0, released
+  Aug 10 2026. Distinct from the already-listed **Muse Spark** row in
+  `resources.csv`, which is Meta's hosted meta.ai chatbot, not a downloadable
+  open-weight model — no cross-pathway duplicate.
+- **Mistral Large 4** — Open Weights (LLM). Mistral's flagship open-weight
+  MoE (1T total, 52B active) with an NVFP4-quantized checkpoint; custom
+  Mistral Ecosystem Open-Weight License (modified MIT with a
+  hosted-reselling restriction), weights released Oct 29 2026. Same
+  custom-license, datacenter-class pattern already accepted for the
+  existing Kimi K3 / MiniMax-M3 rows.
+- **LongCat-2.5** (Meituan) — Open Weights (LLM). Open-weight agentic MoE
+  (1.6T total, 48B active) with hybrid thinking/non-thinking modes and
+  multimodal text+image input; MIT license, weights published Nov 9 2026,
+  about a week after announcement — the most recent release in this batch.
+
+### Fixed (drift)
+- **Qwen 2.5 / 3.8:** the row's name already anticipated the 3.8 generation,
+  but its URL, description, hardware and license still only described
+  Qwen 2.5 (0.5B-72B, Apache-2.0). Updated to cover the actual Qwen3.8
+  release (Aug 2026): an Apache-2.0 27B dense model plus the Qwen3.8-Max
+  flagship (2.4T total, 95B active MoE, up to 1M context) under a custom
+  Qwen3.8-Max License (free self-hosting, separate license above $50M
+  annual AI-service revenue). URL moved from `github.com/QwenLM/Qwen2.5` to
+  `github.com/QwenLM/Qwen3.8`.
+
+### Considered but not added
+- **Gemma 4** (Google) — Apache-2.0, 4 sizes up to 256k context, but released
+  Apr 2 2026 (nearly 8 months old) with no confirmed recent commits/releases
+  found for this window; skipped on the 6-month activity bar.
+- **Off Grid AI Desktop (OGAD)** — sources disagreed on what the project even
+  is (a desktop AI app vs. a Claude Code skill) and on its license/Pro-tier
+  split; skipped for lack of a reliable primary source.
+- **Ontheia** — self-hosted, MCP-native agent platform, AGPL-3.0/commercial
+  dual license, but GitHub shows no published releases and star/commit
+  activity couldn't be confirmed; skipped pending clearer maintenance
+  signal.
+- **Hob** (FrigadeHQ) — described only as "local file processing," not
+  clearly an AI model runner/client; out of scope as described.
+
+### Still flagged (not this pathway's to fix)
+- `resources.csv` row 73 (**Devin**) has an unquoted `description` field
+  containing commas, which misaligns the CSV and makes `requires_signup`
+  read as `debugs`; `python3 update.py`'s audit flags this as 1 error. Still
+  present and still out of scope for this local-tools refresh (flagged in
+  the Nov 7/14/21 passes below too).
+
 ## [2026-11-21] — Weekly local refresh: 5 additions (coding agent, voice stack, vector DB benchmark, eval harness, Apple Silicon serving engine)
 
 Third pass on the still-open local-tools refresh PR. Each candidate was verified by cloning the actual
