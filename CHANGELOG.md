@@ -9,6 +9,12 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-12-02] — Added TokenMost (Search / Research)
+
+### Added
+- **[TokenMost](https://tokenmost.com/en.html)** — compare providers’ free quotas, eligibility and
+  source links, including which allowances recur and which are one-time trials.
+
 ## [2026-11-08] — Model timeline: models.dev cross-check, 8 releases added, 5 dates fixed
 
 [models.dev](https://github.com/anomalyco/models.dev) (MIT-licensed, updated daily) is now a weekly upstream
