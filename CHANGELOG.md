@@ -9,6 +9,34 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-12-05] — Local tools: 3 adds, Kimi K3 lineage edit
+
+### Added
+- **Qwen Code** (Code Assistant) — Alibaba Tongyi Lab's terminal/IDE coding agent forked from
+  Gemini CLI, built for Qwen3-Coder with MCP and local Ollama/vLLM backends. Apache-2.0, 31.1k
+  stars, v0.29.4 released Dec 4 2026.
+- **stable-diffusion.cpp** (Image & Video Gen) — pure C/C++, dependency-free diffusion inference
+  engine (SD/SDXL/SD3.5/Flux); a llama.cpp-style lightweight backend this category lacked next to
+  its full WebUI/app rows. MIT, 8.2k stars, commits through Dec 4 2026.
+- **VoiceStudio** (Audio & Speech) — all-in-one local voice workbench bundling 16+ TTS and 11+ ASR
+  engines for cloning, design, dubbing, dictation, and transcription across 646 languages.
+  AGPL-3.0, ~123k stars, commits through Dec 4 2026.
+
+### Edited
+- **Kimi K3 → Kimi K3 / K3.1 Pro**: Moonshot published full open weights for K3.1 Pro (~Nov 4
+  2026; 2.8T total, 104B active, ~1M context), superseding the K3 checkpoint this row pointed to.
+  URL moved from `github.com/MoonshotAI/Kimi-K3` to the K3.1 Pro Hugging Face page; the custom
+  licence also tightened (MaaS providers above $20M/12mo trailing revenue now need a separate
+  commercial agreement).
+
+### Housekeeping
+- Two local-tools refresh PRs from prior weeks (`refresh/2026-10`, `refresh/2026-11`) are still
+  open and unmerged; this refresh's exclusion list was cross-checked against both so it adds
+  nothing already proposed there. See this PR's description for the full list pending in those
+  branches.
+- Fixed stale counts in `README.md`: the Local Tools badge and the paid-tools inline count had
+  drifted from the actual CSV row counts.
+
 ## [2026-11-08] — Model timeline: models.dev cross-check, 8 releases added, 5 dates fixed
 
 [models.dev](https://github.com/anomalyco/models.dev) (MIT-licensed, updated daily) is now a weekly upstream
