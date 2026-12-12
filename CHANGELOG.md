@@ -9,6 +9,76 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-12-12] — Local tools: 3 more adds (Qwen4, vllm.cpp, Libre WebUI)
+
+### Added
+- **Qwen4** (Open Weights (LLM)) — Alibaba's next-generation open-weight family; Qwen4-35B-A3B
+  (35B total / ~3.8B active MoE) released on Hugging Face/ModelScope Dec 4 2026 under Apache-2.0
+  with a native 1M-token context window and GGUF/MLX paths for local use. The flagship Qwen4-Max
+  stays API-only.
+- **vllm.cpp** (Serving Engine) — Apache-2.0 C++20 inference engine from the LocalAI/mudler team
+  aiming to be a 1:1 vLLM-alike with continuous batching, paged KV cache, and SGLang-style
+  RadixAttention, but requiring no Python or PyTorch at inference time; loads GGUF directly.
+  Commits through Dec 9 2026.
+- **Libre WebUI** (Web UI) — Apache-2.0 minimal, self-hosted, Ollama-first chat workspace with a
+  plugin system and Docker/Helm deploys. v0.46.3 released Dec 11 2026. Not to be confused with the
+  already-listed **LibreChat** (danny-avila), a separate, larger multi-provider project.
+
+### Checked and not added
+- **Cross-pathway duplicate flagged, not resolved:** **Cline** is already listed in `resources.csv`
+  (free, BYOK Code Assistant) and also fully supports local models via Ollama/LM Studio, which would
+  satisfy `local_resources.csv`'s criteria too. Per the one-tool-one-pathway rule this is not a
+  freemium pair (same tool, same name), so it was **not** duplicated into `local_resources.csv`.
+  Flagging for a maintainer call on which pathway should keep it.
+- **Continue** (VS Code/JetBrains/CLI coding agent) is now explicitly **"no longer actively
+  maintained and is read-only for all users"** per its own GitHub page — skipped on the maintenance
+  criterion.
+- **Aider**, despite 50k+ stars and local-model support, last committed May 22 2026 (~7 months before
+  this refresh) — skipped on the 6-month activity criterion.
+- **GLM-5.4** (Z.ai) has an API but no published open weights yet — too early to add; GLM-5.3/5.3
+  Flash (already covered by the **GLM-5** row) remain the current open release.
+- Rows this refresh also looked at and found still current, with no drift: **Jan** (Menlo Research,
+  still Apache-2.0/open), **GPT4All** (still live, though release cadence has slowed — already
+  flagged for removal in the still-open `refresh/2026-10` PR, not duplicated here).
+
+### Housekeeping
+- README's local-tools badge and inline count had drifted again after the Dec 5 additions landed on
+  this branch; corrected 86 → 89. Free (72) and paid (28) counts were already correct.
+- Audit (`python3 update.py`, option 14) reports zero errors/warnings for `local_resources.csv`. It
+  still reports the one pre-existing, unrelated error in `resources.csv` (row 73, "Devin": invalid
+  `requires_signup` value `debugs`, caused by an unquoted description field containing commas) first
+  flagged in the Dec 5 entry below — still out of scope for this prompt, still unresolved.
+- Re-confirmed against the still-open `refresh/2026-10` and `refresh/2026-11` PRs: none of their
+  proposed additions overlap with Qwen4, vllm.cpp, or Libre WebUI.
+
+## [2026-12-05] — Local tools: 3 adds, Kimi K3 lineage edit
+
+### Added
+- **Qwen Code** (Code Assistant) — Alibaba Tongyi Lab's terminal/IDE coding agent forked from
+  Gemini CLI, built for Qwen3-Coder with MCP and local Ollama/vLLM backends. Apache-2.0, 31.1k
+  stars, v0.29.4 released Dec 4 2026.
+- **stable-diffusion.cpp** (Image & Video Gen) — pure C/C++, dependency-free diffusion inference
+  engine (SD/SDXL/SD3.5/Flux); a llama.cpp-style lightweight backend this category lacked next to
+  its full WebUI/app rows. MIT, 8.2k stars, commits through Dec 4 2026.
+- **VoiceStudio** (Audio & Speech) — all-in-one local voice workbench bundling 16+ TTS and 11+ ASR
+  engines for cloning, design, dubbing, dictation, and transcription across 646 languages.
+  AGPL-3.0, ~123k stars, commits through Dec 4 2026.
+
+### Edited
+- **Kimi K3 → Kimi K3 / K3.1 Pro**: Moonshot published full open weights for K3.1 Pro (~Nov 4
+  2026; 2.8T total, 104B active, ~1M context), superseding the K3 checkpoint this row pointed to.
+  URL moved from `github.com/MoonshotAI/Kimi-K3` to the K3.1 Pro Hugging Face page; the custom
+  licence also tightened (MaaS providers above $20M/12mo trailing revenue now need a separate
+  commercial agreement).
+
+### Housekeeping
+- Two local-tools refresh PRs from prior weeks (`refresh/2026-10`, `refresh/2026-11`) are still
+  open and unmerged; this refresh's exclusion list was cross-checked against both so it adds
+  nothing already proposed there. See this PR's description for the full list pending in those
+  branches.
+- Fixed stale counts in `README.md`: the Local Tools badge and the paid-tools inline count had
+  drifted from the actual CSV row counts.
+
 ## [2026-11-08] — Model timeline: models.dev cross-check, 8 releases added, 5 dates fixed
 
 [models.dev](https://github.com/anomalyco/models.dev) (MIT-licensed, updated daily) is now a weekly upstream
