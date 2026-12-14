@@ -12,7 +12,7 @@
 
 Free tiers change fast — tools get paywalled, rebranded, or shut down. This list captures what was on offer at the time of each update, with every change tracked in [`history.csv`](history.csv) and summarised in [`CHANGELOG.md`](CHANGELOG.md). Think of it less as a permanent directory and more as a dated edition: accurate when written, audited on refresh.
 
-**72 resources** across 15 categories. Browse the [live site](https://chid.github.io/awesome-free-ai/) for a filterable, searchable UI, or read on. Dedicated local & self-hosted runners and models live in [`local_resources.csv`](local_resources.csv) (83 tools), tools with no genuine free tier live in [`paid_resources.csv`](paid_resources.csv) (28 of them), and [`QUOTAS.md`](QUOTAS.md) tracks how paid AI plans meter usage — increasingly the thing that separates a real free tier from a nominal one.
+**73 resources** across 15 categories. Browse the [live site](https://chid.github.io/awesome-free-ai/) for a filterable, searchable UI, or read on. Dedicated local & self-hosted runners and models live in [`local_resources.csv`](local_resources.csv) (83 tools), tools with no genuine free tier live in [`paid_resources.csv`](paid_resources.csv) (28 of them), and [`QUOTAS.md`](QUOTAS.md) tracks how paid AI plans meter usage — increasingly the thing that separates a real free tier from a nominal one.
 
 ### What is this?
 A snapshot of genuinely free (or free-tier) AI tools, APIs, and platforms **as they existed in October 2026**. Free tiers change fast — tools get paywalled, rebranded, or shut down. This directory captures what was on offer at the time of each update, tracking every tier shift and limit change. Think of it less as a permanent directory and more as a dated edition: accurate when written, audited on refresh.
@@ -122,6 +122,7 @@ AI tools for generating or editing video.
 Text-to-speech, voice cloning, and speech recognition.
 
 - **[ElevenLabs](https://elevenlabs.io)** — High-quality AI text-to-speech and voice cloning. *Free tier (10k credits/month across TTS, STT, SFX and music).*
+- **[Pepys Transcribe](https://pepys.co/)** — Turns audio and video recordings into editable timestamped transcripts with subtitle exports. *Free: 60 non-expiring minutes once on signup, no card; speaker labels use 1.5 credits/minute.*
 - **[Fish Audio](https://fish.audio)** — High-quality TTS and voice cloning (S2.1 Pro) with a free flagship API tier available for an initial period. *Free: 8,000 credits/month (~7 min generation, 3 public voice slots), no credit card.*
 - **[Whisper (OpenAI)](https://github.com/openai/whisper)** — State-of-the-art open-source speech recognition. *Completely free.*
 
