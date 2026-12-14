@@ -9,6 +9,10 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-12-14] — Audio / Voice addition
+
+- Added Pepys Transcribe. Verified the one-time allowance of 60 transcription minutes on the [official pricing page](https://pepys.co/pricing).
+
 ## [2026-11-08] — Model timeline: models.dev cross-check, 8 releases added, 5 dates fixed
 
 [models.dev](https://github.com/anomalyco/models.dev) (MIT-licensed, updated daily) is now a weekly upstream
