@@ -9,6 +9,32 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-12-19] — Local tools: 1 add (Amazon Ergo)
+
+### Added
+- **Amazon Ergo** (Open Weights (LLM)) — Amazon Frontier Model Research's first open-weight model:
+  a 1.1T-parameter MoE (55B active) built for long-horizon agentic coding, downloadable in
+  MXFP4/MXFP8/BF16 and served via vLLM/SGLang from day one. Custom Amazon Ergo Open-Weights
+  License (free including commercial use, under an acceptable-use policy). Released Dec 1 2026.
+  Datacenter-class hardware only (no consumer-GPU path), consistent with this list's existing
+  large-MoE rows (Kimi K3 / K3.1 Pro, MiniMax-M3).
+
+### Checked and not added
+- **Qwen4-35B-A3B** was independently researched this run and found to already be covered by the
+  **Qwen4** row added on `2026-12-12` (same model, same release) — not duplicated.
+- Re-reviewed all other existing rows for drift (archived/renamed/relicensed projects); nothing new
+  found beyond the Kimi K3 → K3.1 Pro rename already logged on `2026-12-05`.
+
+### Housekeeping
+- README's paid-tools badge and inline count had drifted: `paid_resources.csv` has 29 data rows,
+  not the 28 shown (and claimed "correct" in the `2026-12-12` entry) — corrected 28 → 29. Local
+  count corrected 89 → 90 for this addition. Free (72) remains correct.
+- Audit (`python3 update.py`, option 14) reports zero errors/warnings for `local_resources.csv`.
+  It still reports the one pre-existing, unrelated error in `resources.csv` (row 73, "Devin":
+  invalid `requires_signup` value `debugs`, caused by an unquoted description field containing
+  commas) — first flagged `2026-12-05`, still out of scope for this prompt, still unresolved as
+  of this run.
+
 ## [2026-12-12] — Local tools: 3 more adds (Qwen4, vllm.cpp, Libre WebUI)
 
 ### Added
