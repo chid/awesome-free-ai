@@ -91,6 +91,7 @@ AI tools that live in your editor or terminal.
 - **[Zed](https://zed.dev)** — High-performance open-source editor written in Rust with native AI, MCP support and multiplayer editing. *Free Personal plan: 2000 edit predictions/month.*
 - **[Multi](https://multi.dev)** — AI coding agent for VS Code and JetBrains with checkpoints, worktree isolation and parallel sub-agents; BYOK across 100+ models. *Free for individual use — all features with no request limits (BYOK).*
 - **[Matilda (Maincode)](https://www.maincode.com/matilda-code)** — Australian sovereign-AI coding agent from Maincode — terminal CLI and desktop app that plans edits across your repo and opens PRs. *Free during Public Beta.*
+- **[ReMynd](https://remyndai.com)** — macOS desktop app that gives your computer local photographic memory for you and your AI agents. Captures focused windows and runs local audio transcription on your Mac, stored on your computer by default.
 
 ## Code & UI Builders
 Generate full UIs and apps from a prompt in the browser.
