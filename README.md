@@ -50,6 +50,8 @@ Full-featured AI chat interfaces with free tiers.
 - **[Le Chat](https://chat.mistral.ai)** — Mistral's AI assistant with web search and image generation built in. *Free tier with daily limits; no credit card required.*
 - **[DeepSeek](https://chat.deepseek.com)** — Free chatbot featuring strong reasoning and coding from DeepSeek's open-weight models. *Free with usage limits.*
 
+- **[Seb AI](https://sebaioffical.lovable.app)** — AI provider with tools/reasoning. *Free models: S1Mini, S1, S1Pro, S2, Coder, S3. Premium: S4, S4.1.*
+
 ## LLM APIs
 Programmatic access to large language models with free quotas.
 
