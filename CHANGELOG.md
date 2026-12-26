@@ -9,6 +9,53 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-12-26] — Local tools: 2 adds (Atomic Agent, Loyal 6GB)
+
+### Added
+- **Atomic Agent** (Agent Framework) — Local-first AI agent from the AtomicBot-ai team (makers of
+  the already-listed Atomic Chat) that browses the web, edits files, runs approved shell commands,
+  and keeps context across sessions, running open-weight models through a llama.cpp/TurboQuant
+  backend fully on-device. MIT, 3.7k stars, commits through Dec 18 2026. A sibling product, not a
+  duplicate: different repo, different URL, different category from Atomic Chat.
+- **Loyal 6GB** (Open Weights (LLM)) — LoyalAI's 27B-parameter ternary (BitNet-style) checkpoint
+  distilled from Qwen3.8-27B into a single ~6GB file for local assistants on modest hardware.
+  Apache-2.0, released Dec 16 2026. Flagged as an early, still-training "first checkpoint" and
+  requires a patched llama.cpp build to load the rotated-basis weights — worth re-checking as the
+  project matures.
+
+### Checked and not added
+- **Heretic** (censorship-removal / abliteration tool, would-be Fine-tuning / Quant) — the
+  upstream repo (`p-e-w/heretic`) was archived by its owner on Nov 28 2026 and is now read-only;
+  fails the "actively maintained" bar despite 49.9k stars.
+- **Linger** (SimplexAI Labs personal agent) — brand new (~1 week old) with a custom,
+  non-OSI "Apache 2.0 + additional conditions" license and ambiguous offline guarantees (some
+  bundled runtime options are subscription-based cloud agents); held back a cycle pending clearer
+  licensing and maturity.
+- **Fish Audio Realtime1-Mini** — open-weight speech-in/text-out "Thinker" + turn-detector
+  components, but incomplete as a standalone local voice agent without pairing to a separate TTS
+  model, under a non-OSI Fish Audio Community License with a revenue-threshold commercial carve-out.
+  Fish Audio's own cloud TTS product is already listed in `resources.csv`; this isn't a duplicate
+  of that, just not a clean enough local-tool fit yet.
+- Drift check: Goose (block → AAIF move already correctly reflected since `2026-09`) and OpenHands
+  (an unrelated `OpenHands/legacy` repo was archived Jul 2026; the main `OpenHands/OpenHands` repo
+  is unaffected and active) — no edits needed.
+
+### Housekeeping — correcting last week's own correction
+- The `2026-12-19` entry "corrected" the paid-tools count from 28 to 29. That was wrong: the audit
+  (`python3 update.py`, option 14) reports **28** paid tools, matching `paid_resources.csv`'s 28
+  real data rows — the file's line count of 30 includes the header *and a trailing blank line*,
+  which inflated a naive `wc -l`-style count to 29. README corrected back to 28. Free tools (72)
+  is unaffected. Local tools corrected 90 → 92 for this week's two adds.
+- **`resources.csv` row 73 ("Devin") is still broken**, now for the third week running: its
+  `description` field contains unescaped commas and isn't quoted, so every column from
+  `free_tier` onward is shifted — the audit reports `requires_signup` as the literal word
+  `"debugs"`. This is in the free-tools pathway, out of scope for this (local-tools) refresh to
+  fix directly, but it means `resources.csv` and the live site both show wrong data for that row
+  until someone runs the free-tools refresh (or a maintainer quotes the field by hand). First
+  flagged `2026-12-05`; still unresolved.
+- Audit reports **zero errors/warnings for `local_resources.csv`** itself; the one error above is
+  the pre-existing, unrelated `resources.csv` issue.
+
 ## [2026-12-19] — Local tools: 1 add (Amazon Ergo)
 
 ### Added
