@@ -9,6 +9,149 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2026-12-26] — Local tools: 2 adds (Atomic Agent, Loyal 6GB)
+
+### Added
+- **Atomic Agent** (Agent Framework) — Local-first AI agent from the AtomicBot-ai team (makers of
+  the already-listed Atomic Chat) that browses the web, edits files, runs approved shell commands,
+  and keeps context across sessions, running open-weight models through a llama.cpp/TurboQuant
+  backend fully on-device. MIT, 3.7k stars, commits through Dec 18 2026. A sibling product, not a
+  duplicate: different repo, different URL, different category from Atomic Chat.
+- **Loyal 6GB** (Open Weights (LLM)) — LoyalAI's 27B-parameter ternary (BitNet-style) checkpoint
+  distilled from Qwen3.8-27B into a single ~6GB file for local assistants on modest hardware.
+  Apache-2.0, released Dec 16 2026. Flagged as an early, still-training "first checkpoint" and
+  requires a patched llama.cpp build to load the rotated-basis weights — worth re-checking as the
+  project matures.
+
+### Checked and not added
+- **Heretic** (censorship-removal / abliteration tool, would-be Fine-tuning / Quant) — the
+  upstream repo (`p-e-w/heretic`) was archived by its owner on Nov 28 2026 and is now read-only;
+  fails the "actively maintained" bar despite 49.9k stars.
+- **Linger** (SimplexAI Labs personal agent) — brand new (~1 week old) with a custom,
+  non-OSI "Apache 2.0 + additional conditions" license and ambiguous offline guarantees (some
+  bundled runtime options are subscription-based cloud agents); held back a cycle pending clearer
+  licensing and maturity.
+- **Fish Audio Realtime1-Mini** — open-weight speech-in/text-out "Thinker" + turn-detector
+  components, but incomplete as a standalone local voice agent without pairing to a separate TTS
+  model, under a non-OSI Fish Audio Community License with a revenue-threshold commercial carve-out.
+  Fish Audio's own cloud TTS product is already listed in `resources.csv`; this isn't a duplicate
+  of that, just not a clean enough local-tool fit yet.
+- Drift check: Goose (block → AAIF move already correctly reflected since `2026-09`) and OpenHands
+  (an unrelated `OpenHands/legacy` repo was archived Jul 2026; the main `OpenHands/OpenHands` repo
+  is unaffected and active) — no edits needed.
+
+### Housekeeping — correcting last week's own correction
+- The `2026-12-19` entry "corrected" the paid-tools count from 28 to 29. That was wrong: the audit
+  (`python3 update.py`, option 14) reports **28** paid tools, matching `paid_resources.csv`'s 28
+  real data rows — the file's line count of 30 includes the header *and a trailing blank line*,
+  which inflated a naive `wc -l`-style count to 29. README corrected back to 28. Free tools (72)
+  is unaffected. Local tools corrected 90 → 92 for this week's two adds.
+- **`resources.csv` row 73 ("Devin") is still broken**, now for the third week running: its
+  `description` field contains unescaped commas and isn't quoted, so every column from
+  `free_tier` onward is shifted — the audit reports `requires_signup` as the literal word
+  `"debugs"`. This is in the free-tools pathway, out of scope for this (local-tools) refresh to
+  fix directly, but it means `resources.csv` and the live site both show wrong data for that row
+  until someone runs the free-tools refresh (or a maintainer quotes the field by hand). First
+  flagged `2026-12-05`; still unresolved.
+- Audit reports **zero errors/warnings for `local_resources.csv`** itself; the one error above is
+  the pre-existing, unrelated `resources.csv` issue.
+
+## [2026-12-19] — Local tools: 1 add (Amazon Ergo)
+
+### Added
+- **Amazon Ergo** (Open Weights (LLM)) — Amazon Frontier Model Research's first open-weight model:
+  a 1.1T-parameter MoE (55B active) built for long-horizon agentic coding, downloadable in
+  MXFP4/MXFP8/BF16 and served via vLLM/SGLang from day one. Custom Amazon Ergo Open-Weights
+  License (free including commercial use, under an acceptable-use policy). Released Dec 1 2026.
+  Datacenter-class hardware only (no consumer-GPU path), consistent with this list's existing
+  large-MoE rows (Kimi K3 / K3.1 Pro, MiniMax-M3).
+
+### Checked and not added
+- **Qwen4-35B-A3B** was independently researched this run and found to already be covered by the
+  **Qwen4** row added on `2026-12-12` (same model, same release) — not duplicated.
+- Re-reviewed all other existing rows for drift (archived/renamed/relicensed projects); nothing new
+  found beyond the Kimi K3 → K3.1 Pro rename already logged on `2026-12-05`.
+
+### Housekeeping
+- README's paid-tools badge and inline count had drifted: `paid_resources.csv` has 29 data rows,
+  not the 28 shown (and claimed "correct" in the `2026-12-12` entry) — corrected 28 → 29. Local
+  count corrected 89 → 90 for this addition. Free (72) remains correct.
+- Audit (`python3 update.py`, option 14) reports zero errors/warnings for `local_resources.csv`.
+  It still reports the one pre-existing, unrelated error in `resources.csv` (row 73, "Devin":
+  invalid `requires_signup` value `debugs`, caused by an unquoted description field containing
+  commas) — first flagged `2026-12-05`, still out of scope for this prompt, still unresolved as
+  of this run.
+
+## [2026-12-12] — Local tools: 3 more adds (Qwen4, vllm.cpp, Libre WebUI)
+
+### Added
+- **Qwen4** (Open Weights (LLM)) — Alibaba's next-generation open-weight family; Qwen4-35B-A3B
+  (35B total / ~3.8B active MoE) released on Hugging Face/ModelScope Dec 4 2026 under Apache-2.0
+  with a native 1M-token context window and GGUF/MLX paths for local use. The flagship Qwen4-Max
+  stays API-only.
+- **vllm.cpp** (Serving Engine) — Apache-2.0 C++20 inference engine from the LocalAI/mudler team
+  aiming to be a 1:1 vLLM-alike with continuous batching, paged KV cache, and SGLang-style
+  RadixAttention, but requiring no Python or PyTorch at inference time; loads GGUF directly.
+  Commits through Dec 9 2026.
+- **Libre WebUI** (Web UI) — Apache-2.0 minimal, self-hosted, Ollama-first chat workspace with a
+  plugin system and Docker/Helm deploys. v0.46.3 released Dec 11 2026. Not to be confused with the
+  already-listed **LibreChat** (danny-avila), a separate, larger multi-provider project.
+
+### Checked and not added
+- **Cross-pathway duplicate flagged, not resolved:** **Cline** is already listed in `resources.csv`
+  (free, BYOK Code Assistant) and also fully supports local models via Ollama/LM Studio, which would
+  satisfy `local_resources.csv`'s criteria too. Per the one-tool-one-pathway rule this is not a
+  freemium pair (same tool, same name), so it was **not** duplicated into `local_resources.csv`.
+  Flagging for a maintainer call on which pathway should keep it.
+- **Continue** (VS Code/JetBrains/CLI coding agent) is now explicitly **"no longer actively
+  maintained and is read-only for all users"** per its own GitHub page — skipped on the maintenance
+  criterion.
+- **Aider**, despite 50k+ stars and local-model support, last committed May 22 2026 (~7 months before
+  this refresh) — skipped on the 6-month activity criterion.
+- **GLM-5.4** (Z.ai) has an API but no published open weights yet — too early to add; GLM-5.3/5.3
+  Flash (already covered by the **GLM-5** row) remain the current open release.
+- Rows this refresh also looked at and found still current, with no drift: **Jan** (Menlo Research,
+  still Apache-2.0/open), **GPT4All** (still live, though release cadence has slowed — already
+  flagged for removal in the still-open `refresh/2026-10` PR, not duplicated here).
+
+### Housekeeping
+- README's local-tools badge and inline count had drifted again after the Dec 5 additions landed on
+  this branch; corrected 86 → 89. Free (72) and paid (28) counts were already correct.
+- Audit (`python3 update.py`, option 14) reports zero errors/warnings for `local_resources.csv`. It
+  still reports the one pre-existing, unrelated error in `resources.csv` (row 73, "Devin": invalid
+  `requires_signup` value `debugs`, caused by an unquoted description field containing commas) first
+  flagged in the Dec 5 entry below — still out of scope for this prompt, still unresolved.
+- Re-confirmed against the still-open `refresh/2026-10` and `refresh/2026-11` PRs: none of their
+  proposed additions overlap with Qwen4, vllm.cpp, or Libre WebUI.
+
+## [2026-12-05] — Local tools: 3 adds, Kimi K3 lineage edit
+
+### Added
+- **Qwen Code** (Code Assistant) — Alibaba Tongyi Lab's terminal/IDE coding agent forked from
+  Gemini CLI, built for Qwen3-Coder with MCP and local Ollama/vLLM backends. Apache-2.0, 31.1k
+  stars, v0.29.4 released Dec 4 2026.
+- **stable-diffusion.cpp** (Image & Video Gen) — pure C/C++, dependency-free diffusion inference
+  engine (SD/SDXL/SD3.5/Flux); a llama.cpp-style lightweight backend this category lacked next to
+  its full WebUI/app rows. MIT, 8.2k stars, commits through Dec 4 2026.
+- **VoiceStudio** (Audio & Speech) — all-in-one local voice workbench bundling 16+ TTS and 11+ ASR
+  engines for cloning, design, dubbing, dictation, and transcription across 646 languages.
+  AGPL-3.0, ~123k stars, commits through Dec 4 2026.
+
+### Edited
+- **Kimi K3 → Kimi K3 / K3.1 Pro**: Moonshot published full open weights for K3.1 Pro (~Nov 4
+  2026; 2.8T total, 104B active, ~1M context), superseding the K3 checkpoint this row pointed to.
+  URL moved from `github.com/MoonshotAI/Kimi-K3` to the K3.1 Pro Hugging Face page; the custom
+  licence also tightened (MaaS providers above $20M/12mo trailing revenue now need a separate
+  commercial agreement).
+
+### Housekeeping
+- Two local-tools refresh PRs from prior weeks (`refresh/2026-10`, `refresh/2026-11`) are still
+  open and unmerged; this refresh's exclusion list was cross-checked against both so it adds
+  nothing already proposed there. See this PR's description for the full list pending in those
+  branches.
+- Fixed stale counts in `README.md`: the Local Tools badge and the paid-tools inline count had
+  drifted from the actual CSV row counts.
+
 ## [2026-11-08] — Model timeline: models.dev cross-check, 8 releases added, 5 dates fixed
 
 [models.dev](https://github.com/anomalyco/models.dev) (MIT-licensed, updated daily) is now a weekly upstream
