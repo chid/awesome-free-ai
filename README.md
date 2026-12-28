@@ -187,3 +187,4 @@ A weekly GitHub Actions workflow checks [awesome-free-llm-apis](https://github.c
 - **[Stay current on AI](STAY_CURRENT.md)**: A curated mix of newsletters, blogs, podcasts, YouTube channels, research feeds, and communities.
 - **[QUOTAS.md](QUOTAS.md)**: Insights on how paid AI plans meter usage and limit tokens.
 - **[models.dev](https://models.dev)**: Comprehensive reference for frontier AI model pricing, context windows, and lab capabilities.
+- **[FreeQuota](https://freequota.pages.dev/)**: Directory of 628 AI and developer services (462 with a free tier) with limits, card requirements and expiry; source pages are re-checked daily and changes flagged for human re-verification. MIT dataset at [Alain314159/freequota](https://github.com/Alain314159/freequota).
