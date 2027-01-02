@@ -9,6 +9,36 @@ files are append-only and are the source of truth. This file is the human-readab
 
 Format loosely follows [Keep a Changelog](https://keepachangelog.com).
 
+## [2027-01-02] — Local LLM tools: 4 added (Meta open weights, Docker, Alibaba, Kyutai)
+
+Weekly local-tools refresh. Four new entries, each verified against its own GitHub
+releases page or model card for license, recency, and offline/self-hosted operation:
+
+### Added
+- **Muse Glimmer 1.5** (Open Weights (LLM)) — Meta's Dec 18 2026 update to its dense 30B
+  multimodal model, raising context to 1M tokens with INT4/NVFP4 quantized checkpoints
+  for 24-32GB consumer GPUs; Apache-2.0.
+- **Docker Model Runner** (Local Runner) — Docker's official CLI/daemon for pulling and
+  serving local models (llama.cpp, vLLM, Diffusers) with OpenAI/Ollama-compatible APIs;
+  now GA with Vulkan GPU support added after a repo consolidation; Apache-2.0,
+  v1.2.10 released Nov 23 2026.
+- **zvec** (Embeddings / RAG) — Alibaba's embedded, in-process vector database on the
+  Proxima search engine, with Python/Node/Rust/Go/Dart bindings; Apache-2.0, v0.9.0
+  released Dec 7 2026.
+- **Pocket TTS** (Audio & Speech) — Kyutai Labs' 100M-parameter CPU-only TTS model with
+  full training code/data released; MIT, v4.0.2 released Dec 28 2026.
+
+### Fixed
+- `README.md`'s Local Tools and Paid Tools badges had gone stale (79 and 29) against the
+  actual CSV row counts; corrected to 87 and 28, and the local-tools count in the body
+  text updated from 83 to 87.
+
+### Noted, not fixed (out of scope for this pathway)
+- `resources.csv` row 73 (Devin) has an unquoted description field containing commas,
+  which desyncs every column after it (`requires_signup` reads as `"debugs"` in the
+  audit). This predates this refresh and is a `resources.csv` issue, not a local-tools
+  one — flagged here for the next free-tools refresh to fix by quoting the field.
+
 ## [2026-11-08] — Model timeline: models.dev cross-check, 8 releases added, 5 dates fixed
 
 [models.dev](https://github.com/anomalyco/models.dev) (MIT-licensed, updated daily) is now a weekly upstream
